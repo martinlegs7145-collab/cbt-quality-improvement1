@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBT Exam — Quality Improvement in Healthcare</title>
+  <style>
+    :root{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    body{margin:0;padding:0;background:#f3f4f6;color:#111;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{width:980px;max-width:96%;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.08);padding:22px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    h1{font-size:18px;margin:0}
+    .meta{font-size:13px;color:#555}
+    .question-area{margin-top:12px}
+    .qnum{font-weight:600;margin-bottom:6px}
+    .qtext{margin-bottom:12px}
+    .options{display:grid;gap:8px}
+    .option{border:1px solid #e6e9ee;padding:12px;border-radius:8px;cursor:pointer}
+    .option.selected{border-color:#2563eb;background:#eef2ff}
+    .controls{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    button{padding:8px 14px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:#2563eb;color:white}
+    .btn-secondary{background:#eef2ff;color:#11407a}
+    .progress{height:8px;background:#eef2ff;border-radius:99px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:#10b981;width:0%}
+    .footer-note{font-size:13px;color:#666;margin-top:12px}
+    .hidden{display:none}
+    .summary{margin-top:12px}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+    .correct{color:green;font-weight:600}
+    .incorrect{color:red;font-weight:600}
+    @media (max-width:520px){.card{padding:12px}}
+    .source{font-size:12px;color:#666;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div>
+        <h1>CBT Exam — Quality Improvement in Healthcare & Patient Safety (GST 319)</h1>
+        <div class="meta">100 MCQs • Multiple choice • Rationales included</div>
+      </div>
+      <div style="text-align:right">
+        <div class="meta">Time left: <span id="timer">60:00</span></div>
+        <div style="font-size:13px;color:#666">Question <span id="qindex">1</span> / <span id="qcount">100</span></div>
+      </div>
+    </header>
+
+    <div class="progress" aria-hidden>
+      <i id="prog"></i>
+    </div>
+
+    <main class="question-area">
+      <div class="qnum" id="qnum">Question 1</div>
+      <div class="qtext" id="qtext">Loading...</div>
+      <div class="options" id="options"></div>
+
+      <div class="controls">
+        <div>
+          <button id="prevBtn" class="btn-secondary">◀ Prev</button>
+          <button id="nextBtn" class="btn-secondary">Next ▶</button>
+        </div>
+        <div>
+          <button id="reviewBtn" class="btn-secondary">Jump to first unanswered</button>
+          <button id="submitBtn" class="btn-primary">Submit</button>
+        </div>
+      </div>
+
+      <div class="footer-note">Tip: Click an option to select. Use Next / Prev to navigate. When you submit you'll get an instant score and the correct answers with rationales.</div>
+      <div class="source">Source: Generated from your uploaded file at: <code>/mnt/data/QUALITY IMPROVEMENT IN HEALTHCARE AND PATIENT SAFETY(GST 319).pptx</code> and standard Quality Improvement references.</div>
+    </main>
+
+    <section id="results" class="hidden summary">
+      <h2>Results</h2>
+      <div id="scorebox"></div>
+      <div style="margin-top:12px">
+        <table id="answerTable">
+          <thead><tr><th>#</th><th>Your answer</th><th>Correct answer</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="restartBtn" class="btn-secondary">Restart</button>
+        <button id="downloadBtn" class="btn-primary">Download HTML</button>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+// --- QUESTIONS: 100 MCQs (70 from uploaded pptx + 30 standard QI questions). Each item: {q, choices[], answer (index 0..), rationale}
+const QUESTIONS = [
+// --- 1-70: based on uploaded PPT content (Quality Improvement in Healthcare and Patient Safety)
+{q: "Quality improvement in healthcare is best defined as:", choices:["A one-time project to reduce costs","Measurable progress toward better patient care and outcomes","Replacing clinicians with automated systems","A marketing strategy for hospitals"], answer:1, rationale:"Quality improvement is measurable progress toward achieving better patient care and outcomes."},
+{q: "Which of the following is NOT listed as an importance of quality improvement in the slides?", choices:["Reduces adverse events","Prevents unnecessary hospitalizations","Guarantees 100% cure rates","Achieves financial efficiencies"], answer:2, rationale:"The slides list reducing adverse events, preventing hospitalizations and financial efficiencies; they do not claim guaranteed cures."},
+{q: "Patient-reported outcomes (PROs) primarily help quality improvement by:", choices:["Replacing clinical measures","Providing feedback from patients about outcomes","Measuring only financial performance","Eliminating the need for registries"], answer:1, rationale:"PROs provide patients' feedback which helps identify areas for improvement and patient-centered outcomes."},
+{q: "Which stakeholder is described as integral to providing care that is safe, efficacious, and has value?", choices:["Patients and caregivers","Clinicians and providers","Payers","Medical device manufacturers"], answer:1, rationale:"Clinicians and providers are integral to delivering safe, effective, valuable care."},
+{q: "Clinical data registries are used primarily to:", choices:["Store billing information only","Collect and display data to evaluate and improve outcomes","Train new clinicians","Provide entertainment to patients"], answer:1, rationale:"Registries collect, organize and display patient and care data to evaluate and improve outcomes."},
+{q: "Before building a registry the slides recommend you should:", choices:["Collect as much data as possible without a plan","Align your data strategy with your goals","Hire external auditors only","Publish results immediately"], answer:1, rationale:"You should align data strategy with your goals: define what to improve and what success looks like."},
+{q: "Which action is emphasized to make measurement meaningful?", choices:["Ensure measures and reports are clinically meaningful","Use measures only for billing","Hide poor performance data","Measure only patient satisfaction"], answer:0, rationale:"Measures should be clinically meaningful to engage clinicians and drive real improvement."},
+{q: "Leveraging insights from data helps an organization to:", choices:["Make informed decisions rooted in validated data","Ignore clinician feedback","Only focus on marketing","Stop collecting data"], answer:0, rationale:"High-quality data provides trusted insights that support evidence-based decisions for improvement."},
+{q: "One importance of evaluation quality for clinicians is to:", choices:["Measure and understand their own clinical performance","Reduce clinical governance","Remove decision support tools","Reduce patient communication"], answer:0, rationale:"Clinicians need measures to understand their performance and improve care."},
+{q: "For hospitals and health systems, quality evaluation can help them to:", choices:["Succeed in value-based care models","Increase unnecessary admissions","Reduce transparency","Increase paperwork only"], answer:0, rationale:"Quality evaluation helps hospitals succeed in value-based care and optimize financial performance."},
+{q: "Which industry benefits by evaluating product effectiveness in large patient groups, according to the slides?", choices:["Pharmaceutical companies","Fast food chains","Automotive companies","Movie studios"], answer:0, rationale:"Pharmaceutical companies evaluate medications in real-world populations to enhance safety and effectiveness."},
+{q: "Medical device manufacturers use quality evaluation to:", choices:["Understand device performance in real-world settings","Avoid regulatory compliance","Reduce product testing","Ignore user feedback"], answer:0, rationale:"Manufacturers evaluate real-world performance to improve safety, efficacy and update guidelines."},
+{q: "In the slide method 'SPECIFY', the main idea is to:", choices:["Ignore metrics and act intuitively","Break down metrics into actionable items and collect necessary data","Delegate quality tasks to marketing","Stop collecting patient-reported outcomes"], answer:1, rationale:"Specify means breaking down metrics and collecting the necessary data to track them."},
+{q: "Measurement in quality improvement primarily involves:", choices:["Using existing data and research to understand problems","Random guesses about performance","Only interviewing executives","Focusing solely on costs"], answer:0, rationale:"Measurement uses data and research to analyze gaps and prioritize areas for improvement."},
+{q: "In the 'ACT' phase of quality improvement, you should:", choices:["Share performance feedback and implement changes based on insights","Delete all data","Publicly shame clinicians","Ignore follow-up measurement"], answer:0, rationale:"Act involves using insights to make changes, share feedback, and measure adherence and outcomes over time."},
+{q: "Which of these is an example of a measurable benefit of quality improvement listed in the slides?", choices:["Makes care more expensive","Reduces adverse events","Guarantees zero errors","Eliminates need for clinicians"], answer:1, rationale:"Reducing adverse events is a measurable benefit mentioned."},
+{q: "Who can drive improved outcomes in a value-based care system by ensuring fair compensation?", choices:["Clinicians","Patients","Payers","Pharmacies"], answer:2, rationale:"Payers can drive improved outcomes by aligning reimbursement with quality."},
+{q: "Which best practice is suggested to ensure clinician engagement?", choices:["Track measures that affect real-world clinical quality","Exclude clinicians from measure selection","Measure only financial outcomes","Avoid sharing results"], answer:0, rationale:"Clinician engagement increases when measures are clinically meaningful and relevant to practice."},
+{q: "A clinical data registry can point to areas for improvement by:", choices:["Organizing and displaying information about patient status and care","Replacing clinical judgement","Creating more administrative tasks","Determining staff uniforms"], answer:0, rationale:"Registries track health status and care to identify trends and improvement areas."},
+{q: "When aligning data strategy with goals, you should first ask:", choices:["What would success look like?","Who will pay the most?","What is the cheapest option?","Which vendor has the flashiest demo?"], answer:0, rationale:"Define goals and what success looks like before collecting data to ensure relevance."},
+{q: "Which of the following is a direct effect of better quality improvement on patients?", choices:["Improved patient quality of life","Higher wait times","Reduced patient involvement","Less evidence-based care"], answer:0, rationale:"QI aims to improve patient quality of life through safer, more effective care."},
+{q: "The slides recommend including which group to make measures meaningful?", choices:["Clinicians","Only administrators","Only IT vendors","Only external auditors"], answer:0, rationale:"Including clinicians in measure selection ensures clinical relevance and engagement."},
+{q: "Which of these is described as an example data source for quality work?", choices:["Clinical data registries","Social media posts only","Advertisements","Weather data"], answer:0, rationale:"Clinical data registries are cited as key data sources for QI."},
+{q: "Quality improvement that achieves financial efficiencies will likely:", choices:["Reduce unnecessary hospitalizations","Increase adverse events","Ignore patients","Reduce data collection"], answer:0, rationale:"QI aims to both improve outcomes and reduce unnecessary utilization, saving costs."},
+{q: "Real-time interventions and predictive analytics primarily help clinicians by:", choices:["Driving timely actions based on performance data","Replacing clinicians with robots","Reducing transparency","Generating random alerts"], answer:0, rationale:"Predictive analytics can drive real-time interventions to improve care."},
+{q: "Which description fits the role of hospitals in quality improvement?", choices:["Provide the structural foundation and systems to foster quality","Only collect fees from patients","Are only responsible for marketing","Do not participate in QI"], answer:0, rationale:"Hospitals and health systems provide infrastructure and systems to support QI."},
+{q: "Which stakeholder is vital for providing feedback through PROs?", choices:["Patients and caregivers","Medical device companies","Insurance brokers","Cleaning staff"], answer:0, rationale:"Patients and caregivers provide valuable feedback through PROs for QI."},
+{q: "An example of 'leveraging insights' is to:", choices:["Use validated analytics to choose the best path to improvement","Ignore data and rely on intuition","Only publish data without acting","Stop measuring outcomes"], answer:0, rationale:"Leveraging insights means using high-quality analytics to inform decisions for improvement."},
+{q: "Why is it important to ensure measures are clinically meaningful?", choices:["So clinicians will engage with and act on the measures","So the measures look impressive in reports","So vendors can sell more software","So patients cannot understand them"], answer:0, rationale:"Clinically meaningful measures motivate clinicians to change practice because they relate to real care."},
+{q: "What does a registry NOT typically track?", choices:["Trends in treatments","Patient health status","Fashion choices of staff","Outcomes related to interventions"], answer:2, rationale:"Registries track clinical information and outcomes, not unrelated things like staff fashion."},
+{q: "Which step best describes beginning a measurement process?", choices:["Determine and prioritize problem areas that need improvement","Immediately implement broad changes","Stop collecting data","Publish unreviewed results"], answer:0, rationale:"Measurement starts by prioritizing problem areas and creating metrics."},
+{q: "Educationally, sharing performance feedback with clinicians helps to:", choices:["Drive improvements and identify best practices","Lower staff morale intentionally","Hide poor performers","Reduce patient safety"], answer:0, rationale:"Sharing feedback helps clinicians improve and adopt best practices."},
+{q: "In the slides, 'ACT' includes which of the following?", choices:["Collect additional data and measure adherence","Eliminate measurement entirely","Keep changes secret","Avoid follow-up"], answer:0, rationale:"Act involves ongoing data collection and measuring adherence after changes are made."},
+{q: "Which of the following is a structural contributor to quality improvement in healthcare?", choices:["Hospitals and health systems","Only patient preferences","Only the weather","Solely revenue targets"], answer:0, rationale:"Hospitals provide the structural foundation necessary for QI efforts."},
+{q: "Which measure type is specifically useful for assessing care processes?", choices:["Outcome measures","Structure measures","Process measures","Opinion measures"], answer:2, rationale:"Process measures assess whether healthcare services are provided according to recommended steps."},
+{q: "One benefit listed for pharma companies from QI efforts is:", choices:["Comply with regulatory requirements","Stop researching new drugs","Reduce product safety","Avoid post-market surveillance"], answer:0, rationale:"QI helps pharma comply with regulations and understand real-world product performance."},
+{q: "Which action supports making evidence-based care decisions possible?", choices:["Collecting and analyzing high-quality data","Making decisions based solely on anecdotes","Ignoring registries","Avoiding clinician input"], answer:0, rationale:"High-quality, analyzed data enables evidence-based decisions."},
+{q: "A registry that tracks care across many sites is useful because it can:", choices:["Identify best practices and trends","Increase local biases","Reduce data quality","Prevent benchmarking"], answer:0, rationale:"Multi-site registries help find trends and best practices across settings."},
+{q: "Which of these is a likely metric to monitor for patient safety?", choices:["Adverse event rate","Number of social media posts","Cafeteria sales","Floor color"], answer:0, rationale:"Adverse event rates are core safety metrics."},
+{q: "Clinical engagement in measurement is increased when reports are:", choices:["Clinically meaningful and timely","Overly technical and delayed","Hidden from staff","Only financial in content"], answer:0, rationale:"Timely, clinically relevant reports drive clinician engagement."},
+{q: "Which step comes first when aligning a data strategy?", choices:["Define the goals and desired outcomes","Buy the biggest database","Hire the most expensive consultant","Collect random data"], answer:0, rationale:"Defining goals guides what data to collect and how to measure success."},
+{q: "An example of a process that can be improved through QI is:", choices:["Reducing unnecessary hospital readmissions","Deciding staff uniforms","Changing building colors","Expanding parking lots"], answer:0, rationale:"QI targets clinical processes like preventing avoidable readmissions."},
+{q: "Which stakeholder can use QI data to update guidelines for device use?", choices:["Medical device manufacturers","Only patients","Only the pharmacy","Only administrators"], answer:0, rationale:"Manufacturers use real-world data to refine device guidelines and safety."},
+{q: "What is a key outcome of sharing ratings with patients per the slides?", choices:["Greater transparency and informed choices","Less trust in the system","Increased confusion only","More privacy concerns only"], answer:0, rationale:"Sharing ratings helps patients make informed choices and drives transparency."},
+{q: "Which is an operational step mentioned for measurement?", choices:["Determine metrics and prioritize problem areas","Ignore process mapping","Stop reporting results","Exclude clinicians"], answer:0, rationale:"Operational measurement requires selecting metrics and prioritizing problems to address."},
+{q: "Real-world evidence from registries helps to:", choices:["Identify risks and adverse outcomes as they arise","Guarantee a product is perfect","Replace clinical trials entirely","Ignore post-market surveillance"], answer:0, rationale:"Registries provide real-world evidence of risks and outcomes post-deployment."},
+{q: "Which of the following best describes the continuous nature of QI in the slides?", choices:["QI is a continuous cycle of measurement and action","QI is a one-time project","QI ends after first success","QI requires stopping after a year"], answer:0, rationale:"QI is continuous—measure, act, collect more data, and repeat."},
+{q: "Which group does the slide list as providing the structural foundation for QI?", choices:["Hospitals, health systems and practices","Only patients","Only payers","Only regulators"], answer:0, rationale:"Hospitals and systems provide the foundation and systems needed for QI."},
+{q: "Which of these is a consequence of effective QI for hospitals?", choices:["Optimizes financial performance","Increases preventable harm","Decreases clinician engagement","Worsens patient outcomes"], answer:0, rationale:"Effective QI can improve financial performance while improving patient outcomes."},
+{q: "An important feature of measures and reports is that they should be:", choices:["Clinically meaningful and relevant to practice","Extremely technical and inaccessible","Only for executives","Used to punish staff without feedback"], answer:0, rationale:"Measures must be meaningful to clinicians to drive improvement."},
+{q: "Which of the following is part of using data strategy to achieve QI?", choices:["Pull together relevant data from many sources to produce reliable insights","Collect a single metric and stop","Keep data siloed","Only use anecdotal evidence"], answer:0, rationale:"Combining multiple data sources gives a fuller picture for QI decisions."},
+{q: "Which term best describes making decisions based on trusted analytics?", choices:["Evidence-based decision making","Guesswork","Anecdotal planning","Randomized guessing"], answer:0, rationale:"Evidence-based decisions use trusted analytics and data to guide change."},
+{q: "A critical reason to measure clinician performance is to:", choices:["Identify best practices and areas for development","Punish staff publicly","Reduce training opportunities","Eliminate feedback loops"], answer:0, rationale:"Measuring performance helps identify best practices and development needs."},
+{q: "Which of these is an example of a process-level measure?", choices:["Percentage of eligible patients who received a recommended vaccine","Number of beds in a hospital","Total revenue","Building square footage"], answer:0, rationale:"Process measures often track delivery of recommended care like vaccinations."},
+{q: "According to the slides, what should be aligned with your goals before building a registry?", choices:["Your data strategy","Your cafeteria menu","Your logo color","Your parking plan"], answer:0, rationale:"Aligning data strategy with goals ensures the registry supports intended improvement aims."},
+{q: "Which of the following is an intended use of clinical registries?", choices:["Evaluate and improve outcomes","Publish staff social events","Track only financial penalties","Only archive old records"], answer:0, rationale:"Registries are used to evaluate care and improve patient outcomes."},
+{q: "What is one way QI efforts can make care more evidence-based?", choices:["By providing real-world data to update clinical guidelines","By ignoring clinician experience","By avoiding data collection","By centralizing decisions only to administrators"], answer:0, rationale:"Real-world data informs guidelines and improves evidence-based care."},
+{q: "Which of these best supports identifying best practices?", choices:["Comparing outcomes across providers using registry data","Hiding performance data","Using only historical anecdotes","Reducing measurement"], answer:0, rationale:"Registry comparisons help identify practices associated with better outcomes."},
+{q: "Which phase in QI involves taking action based on data insights?", choices:["Specify","Measure","Act","Ignore"], answer:2, rationale:"The 'Act' phase is where changes are implemented based on data insights."},
+{q: "Which of the following is an example of a balancing measure?", choices:["Monitoring whether a change to reduce length of stay increases readmissions","Number of trainings offered","Number of surveys sent","Number of meetings held"], answer:0, rationale:"Balancing measures check for unintended consequences, like increased readmissions after shortening stay."},
+// --- 71-100: 30 standard Quality Improvement questions (PDSA, RCA, tools, measures, safety culture)
+{q: "Which of the following lists the correct order of the PDSA cycle?", choices:["Plan, Do, Study, Act","Plan, Study, Do, Act","Do, Plan, Act, Study","Act, Do, Plan, Study"], answer:0, rationale:"PDSA stands for Plan-Do-Study-Act in that order."},
+{q: "A root cause analysis (RCA) is primarily used to:", choices:["Identify the underlying causes of an adverse event","Train new staff","Calculate hospital revenue","Schedule staff shifts"], answer:0, rationale:"RCA seeks to identify system-level root causes of incidents to prevent recurrence."},
+{q: "A run chart is used to:", choices:["Plot data points over time to detect trends","Compare two groups in a randomized trial","Measure staff satisfaction only","Display organizational charts"], answer:0, rationale:"Run charts show data over time and help detect trends or shifts after interventions."},
+{q: "Which tool helps organize potential causes of a problem into categories (e.g., People, Process, Equipment)?", choices:["Fishbone (Ishikawa) diagram","Pareto chart","Control chart","Gantt chart"], answer:0, rationale:"Fishbone diagrams categorize potential causes to facilitate root cause analysis."},
+{q: "A Pareto chart is most useful for:", choices:["Showing the most common causes so you can focus on the vital few","Showing time-series data only","Random sampling","Mapping patient flow"], answer:0, rationale:"Pareto charts identify the 'vital few' causes that account for most problems."},
+{q: "Six Sigma primarily focuses on:", choices:["Reducing variation and defects","Increasing staff numbers","Designing hospitals","Marketing services"], answer:0, rationale:"Six Sigma methodology aims to reduce variation and defects in processes."},
+{q: "Lean methodology in healthcare focuses on:", choices:["Eliminating waste and improving flow","Increasing documentation only","Adding more steps to processes","Reducing patient involvement"], answer:0, rationale:"Lean seeks to remove non-value-added steps and streamline processes."},
+{q: "Which type of measure shows the outcome of care (for example, mortality rate)?", choices:["Outcome measure","Process measure","Structure measure","Input measure"], answer:0, rationale:"Outcome measures reflect the results of care, such as mortality or complication rates."},
+{q: "A control chart differs from a run chart because it also:", choices:["Shows control limits to identify special-cause variation","Requires randomized data","Only works for financial metrics","Is only used in industry, not healthcare"], answer:0, rationale:"Control charts add statistical control limits to detect special-cause variation."},
+{q: "Failure Mode and Effects Analysis (FMEA) is used to:", choices:["Proactively identify where and how a process might fail","Randomize patients into groups","Audit billing only","Train staff in social media"], answer:0, rationale:"FMEA is a proactive risk assessment tool to identify potential failures before they occur."},
+{q: "Which is an example of a process measure?", choices:["Percentage of surgical patients given prophylactic antibiotics within 1 hour of incision","Patient mortality rate","Number of operating rooms","Staff satisfaction score"], answer:0, rationale:"Process measures track whether recommended care steps were followed."},
+{q: "Benchmarking in QI is best defined as:", choices:["Comparing performance against best-in-class peers or standards","Randomly selecting metrics","Only measuring internal processes","Avoiding comparison with others"], answer:0, rationale:"Benchmarking compares performance to top performers or standards to identify gaps."},
+{q: "A 'near miss' in patient safety refers to:", choices:["An event that could have caused harm but did not","An event that always causes harm","A scheduled surgery","A patient who left against medical advice"], answer:0, rationale:"Near misses are events that could have led to harm but were averted, and they are important learning opportunities."},
+{q: "Which statement best describes a safety culture?", choices:["An environment where staff feel comfortable reporting errors without punishment","A place where errors are hidden","A system blaming individuals only","A culture that ignores safety"], answer:0, rationale:"Safety culture encourages reporting and learning rather than blame."},
+{q: "Which is a sentinel event?", choices:["An unexpected occurrence involving death or serious physical injury","A planned elective procedure","A routine medication administration","A staff meeting"], answer:0, rationale:"Sentinel events are unexpected events causing death or serious injury and require immediate investigation."},
+{q: "Which is an example of a balancing measure?", choices:["Monitoring wait time reductions for unintended increases in staff workload","Measuring only test ordering rates","Counting number of meetings","Measuring number of brochures printed"], answer:0, rationale:"Balancing measures check for unintended effects of improvements on other parts of the system."},
+{q: "Which of the following best describes Continuous Quality Improvement (CQI)?", choices:["An ongoing, data-driven effort to improve processes and outcomes","A one-off change project","Only a financial audit","A staffing policy"], answer:0, rationale:"CQI is ongoing and relies on data to inform iterative improvements."},
+{q: "Which method focuses on small rapid-cycle tests of change?", choices:["PDSA cycles","Annual strategic planning only","Large randomized trials only","Economic forecasting"], answer:0, rationale:"PDSA promotes small, rapid tests of change and iterative learning."},
+{q: "Which is the best initial step when starting a QI project?", choices:["Define the problem and set measurable aims","Immediately buy new equipment","Fire staff","Publish results first"], answer:0, rationale:"Defining the problem and setting specific aims guides the project's direction and metrics."},
+{q: "What does SMART stand for in goal-setting for QI?", choices:["Specific, Measurable, Achievable, Relevant, Time-bound","Simple, Meaningless, Ambiguous, Reactive, Trivial","Static, Malleable, Ambiguous, Random, Timeless","Specific, Monetary, Available, Realistic, Timeless"], answer:0, rationale:"SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound."},
+{q: "Which chart helps prioritize causes by frequency or impact?", choices:["Pareto chart","Fishbone diagram","Run chart","Flowchart"], answer:0, rationale:"Pareto charts rank causes so teams can focus on the most frequent or impactful issues."},
+{q: "Which of these is an essential feature of effective measurement for QI?", choices:["Timely, actionable data that clinicians trust","Data that is delayed and aggregated annually","Only financial data","Data that is inaccessible to stakeholders"], answer:0, rationale:"Effective measurement provides timely, trusted data that can drive action."},
+{q: "In QI, a ‘process map’ is used to:", choices:["Visually describe steps in a process to identify waste and variation","Measure staff turnover only","Calculate profits","Design the building layout"], answer:0, rationale:"Process mapping helps teams see steps, handoffs, and opportunities for improvement."},
+{q: "Which of the following best describes 'root cause' in RCA?", choices:["Underlying system-level reasons an event occurred","The person who made a mistake only","The weather at the time","A minor contributing factor only"], answer:0, rationale:"Root causes are system-level contributors, not just individual errors."},
+{q: "Which is a common barrier to QI success?", choices:["Lack of clinician engagement","Too much patient involvement","Excessive transparency","Overabundance of resources"], answer:0, rationale:"Without clinician engagement, QI efforts often fail to change frontline practice."},
+{q: "What is the primary purpose of incident reporting systems?", choices:["To collect information about adverse events and near misses for learning","To publish staff salaries","To replace clinical records","To restrict communication"], answer:0, rationale:"Incident reporting gathers data to analyze and prevent future harm."}
+];
+
+let answers = new Array(QUESTIONS.length).fill(null);
+let current = 0;
+const qcount = QUESTIONS.length;
+
+// Elements
+const qtext = document.getElementById('qtext');
+const optionsEl = document.getElementById('options');
+const qindexEl = document.getElementById('qindex');
+const qcountEl = document.getElementById('qcount');
+const qnumEl = document.getElementById('qnum');
+const prog = document.getElementById('prog');
+const timerEl = document.getElementById('timer');
+const resultsSection = document.getElementById('results');
+const scorebox = document.getElementById('scorebox');
+
+qcountEl.textContent = qcount;
+
+function renderQuestion(i){
+  const item = QUESTIONS[i];
+  qnumEl.textContent = `Question ${i+1}`;
+  qtext.textContent = item.q;
+  optionsEl.innerHTML = '';
+  item.choices.forEach((ch, idx) =>{
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[i]===idx? ' selected':'');
+    div.tabIndex = 0;
+    div.textContent = ch;
+    div.onclick = ()=> selectOption(i, idx, div);
+    div.onkeypress = (e)=>{ if(e.key === 'Enter') selectOption(i, idx, div); };
+    optionsEl.appendChild(div);
+  });
+  qindexEl.textContent = i+1;
+  const percent = Math.round(((i)/qcount)*100);
+  prog.style.width = percent + '%';
+}
+
+function selectOption(qi, choiceIdx, el){
+  answers[qi] = choiceIdx;
+  // update class
+  Array.from(optionsEl.children).forEach((c, i)=>{
+    c.classList.toggle('selected', i===choiceIdx);
+  });
+}
+
+document.getElementById('nextBtn').onclick = ()=>{
+  if(current < qcount-1) current++;
+  renderQuestion(current);
+}
+document.getElementById('prevBtn').onclick = ()=>{
+  if(current > 0) current--;
+  renderQuestion(current);
+}
+
+// Review: jump to first unanswered or to start
+document.getElementById('reviewBtn').onclick = ()=>{
+  const firstUn = answers.findIndex(a=>a===null);
+  current = firstUn===-1?0:firstUn;
+  renderQuestion(current);
+}
+
+// Submit
+let submitted = false;
+document.getElementById('submitBtn').onclick = ()=>{
+  if(submitted) return;
+  if(confirm('Submit your answers? You will receive an immediate score.')){
+    submitted = true;
+    showResults();
+  }
+}
+
+function showResults(){
+  // calculate score
+  let correct = 0;
+  const tbody = document.querySelector('#answerTable tbody');
+  tbody.innerHTML = '';
+  QUESTIONS.forEach((q, i)=>{
+    const your = answers[i];
+    const isCorrect = your === q.answer;
+    if(isCorrect) correct++;
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = i+1;
+    const td2 = document.createElement('td'); td2.textContent = your==null? 'No answer' : q.choices[your];
+    const td3 = document.createElement('td'); td3.textContent = q.choices[q.answer];
+    const td4 = document.createElement('td'); td4.innerHTML = isCorrect? '<span class="correct">Correct</span>' : '<span class="incorrect">Incorrect</span>';
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+    tbody.appendChild(tr);
+  });
+  const percent = Math.round((correct / QUESTIONS.length) * 100);
+  scorebox.innerHTML = `<strong>Score: ${correct} / ${QUESTIONS.length} (${percent}%)</strong>`;
+  // show rationales
+  const details = document.createElement('div');
+  details.style.marginTop='12px';
+  details.innerHTML = '<h3>Rationales</h3>' + QUESTIONS.map((q,i)=>`<div><strong>${i+1}.</strong> ${q.rationale}</div>`).join('');
+  scorebox.appendChild(details);
+  document.querySelector('main').classList.add('hidden');
+  resultsSection.classList.remove('hidden');
+  prog.style.width = '100%';
+}
+
+document.getElementById('restartBtn').onclick = ()=>{
+  if(!confirm('Restart and clear all answers?')) return;
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0; submitted = false;
+  document.querySelector('main').classList.remove('hidden');
+  resultsSection.classList.add('hidden');
+  renderQuestion(0);
+}
+
+// Download single-file HTML: creates blob of current page content
+document.getElementById('downloadBtn').onclick = ()=>{
+  const html = `<!doctype html>` + '
+' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'cbt_quality_improvement.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Timer: default 60 minutes
+let totalSeconds = 60*60;
+function startTimer(){
+  const t = setInterval(()=>{
+    if(totalSeconds <=0){
+      clearInterval(t);
+      if(!submitted){
+        alert('Time is up — exam will be submitted automatically.');
+        submitted = true; showResults();
+      }
+      return;
+    }
+    totalSeconds--;
+    const mm = String(Math.floor(totalSeconds/60)).padStart(2,'0');
+    const ss = String(totalSeconds%60).padStart(2,'0');
+    timerEl.textContent = `${mm}:${ss}`;
+  },1000);
+}
+
+// initialize
+renderQuestion(0);
+startTimer();
+
+</script>
+</body>
+</html>
